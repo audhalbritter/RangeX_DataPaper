@@ -1,21 +1,21 @@
 library(readxl)
 
 # import data community
-comm_raw_low <- read_excel("data/ZAF/comm/Ralph_Native Species Survey_March 2022.xlsx",
+comm_raw_low <- read_excel("data/veg_survey/ZAF/raw/Ralph_Native Species Survey_March 2022.xlsx",
                        sheet = "LowerSite_cover metrics") |> 
   clean_names()
 
-comm_raw_high <- read_excel("data/ZAF/comm/Ralph_Native Species Survey_March 2022.xlsx",
+comm_raw_high <- read_excel("data/veg_survey/ZAF/raw/Ralph_Native Species Survey_March 2022.xlsx",
                            sheet = "Upper Site_cover") |> 
   clean_names()
 
-graminoid_feb_raw <- read_excel("data/ZAF/comm/Lesego_Native Species Survey_February 2023.xlsx") |> 
+graminoid_feb_raw <- read_excel("data/veg_survey/ZAF/raw/Lesego_Native Species Survey_February 2023.xlsx") |> 
   clean_names()
 
-graminoid_nov_raw <- read_excel("data/ZAF/comm/Lesego_Native Species Survey_November 2023.xlsx") |> 
+graminoid_nov_raw <- read_excel("data/veg_survey/ZAF/raw/Lesego_Native Species Survey_November 2023.xlsx") |> 
   clean_names()
 
-meta <- read_csv("data/ZAF/RangeX_PlotMetadata_ZAF_clean.csv") |> 
+meta <- read_csv("data/metadata/ZAF/RangeX_PlotMetadata_ZAF_clean.csv") |> 
   select(region, site, block_id = block_id_original, plot_id = plot_id_original, treat_warming, treat_competition, added_focals, unique_plot_id) |> 
   mutate(block_id = as.character(block_id),
          plot_id = as.character(plot_id))

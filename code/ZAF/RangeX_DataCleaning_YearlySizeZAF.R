@@ -67,27 +67,20 @@ get_file(node = "bg2mu",
 #   clean_names()
 
 raw_dat_YS21_lo <- read_delim("data/ZAF/2021_2_data_lowSite_ZAF.csv") %>%
-  clean_names()
+  clean_names() |> 
+  mutate(species = str_trim(species, "left"),
+         species = str_trim(species, "right"))
 
 raw_dat_YS21_hi <- read_delim("data/ZAF/2021_2_data_highSite_ZAF.csv") %>%
-  clean_names()
+  clean_names() |> 
+  mutate(species = str_trim(species, "left"),
+         species = str_trim(species, "right"))
 
 # raw_dat_YS23_lo <- read_csv("data/ZAF/2023_data_lowSite.csv") %>%
 #   clean_names()
 # 
 # raw_dat_YS23_hi <- read_csv("data/ZAF/2023_data_highSite.csv") %>%
 #   clean_names()
-
-raw_dat_YS21_lo <- read_delim("data/ZAFdata_24/2021_2_data_lowSite_ZAF.csv") %>%
-  clean_names() |> 
-  mutate(species = str_trim(species, "left"),
-         species = str_trim(species, "right"))
-
-raw_dat_YS21_hi <- read_delim("data/ZAFdata_24/2021_2_data_highSite_ZAF.csv") %>%
-  clean_names() |> 
-  mutate(species = str_trim(species, "left"),
-         species = str_trim(species, "right"))
-
 
 raw_dat_YS23_lo <- read_csv("data/ZAF/2023_lower1_ZAF.csv") %>%
   clean_names()
@@ -105,7 +98,7 @@ raw_dat_YS23_hi <- read_csv("data/ZAF/2023_upper1_ZAF.csv") %>%
 # key23 <- read_csv("data/ZAF/RangeX_Metadata_ZAF_22_23_final_3.csv") %>%
 #   clean_names()
 
-#key21 <- read_delim("data/ZAFdata_24/RangeX_Metadata_21_22_ZAF.csv") %>%
+#key21 <- read_delim("data/ZAF/RangeX_Metadata_21_22_ZAF.csv") %>%
 #  clean_names()
 #
 #key23 <- read_delim("data/ZAF/RangeX_Metadata_ZAF_22_23_final1.csv") %>%
@@ -114,7 +107,7 @@ raw_dat_YS23_hi <- read_csv("data/ZAF/2023_upper1_ZAF.csv") %>%
 key23 <- read_delim("/Users/eviseli/Desktop/RangeX/Task 1.1 Drivers/South Africa/Retreat ZAF/RangeX_Metadata_ZAF_22_23_final1.csv") %>%
   clean_names()
 
-key <- read_delim("data/ZAF/RangeX_FocalMetadata_ZAF_clean.csv") %>%
+key <- read_delim("data/metadata/ZAF/RangeX_FocalMetadata_ZAF_clean.csv") %>%
   clean_names()
 
 key_raw <- read_delim("data/ZAF/RangeX_Metadata_ZAF_clean.csv") %>%
