@@ -17,6 +17,7 @@ data/*
 *.csv
 *.xsl
 *.xslx
+*.docx
 
 # you can make exceptions for specific files
 #!data/dragon_taxonomy.csv
@@ -25,3 +26,11 @@ data/*
 *.png
 *.pdf
 *.jpeg
+
+# temporary investigation scripts
+code/_tmp_*.R
+
+.DS_Store
+
+# audit caches
+reports/*_cache.rds
